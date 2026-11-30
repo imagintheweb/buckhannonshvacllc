@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buckhannon’s HVAC | Heating &amp; Cooling in Hillsboro, Portland, Beaverton &amp; McMinnville, OR</title>
-<meta name="description" content="Family-owned HVAC serving Hillsboro, Portland, Beaverton, Gresham, Tigard, Newberg, McMinnville, St. Helens and Scappoose. Furnaces, AC, heat pumps, ductless, Generac generators and sheet metal. 24-hour emergency service. CCB# 220521.">
+<meta name="description" content="Family-owned HVAC serving Hillsboro, Portland, Beaverton, Gresham, Tigard, Newberg, McMinnville, St. Helens and Scappoose. Furnaces, AC, heat pumps, ductless and sheet metal. Authorized Generac generator dealer. 24-hour emergency service. CCB# 220521.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buckhannon’s HVAC | Heating &amp; Cooling in the Portland Metro">
 <meta property="og:description" content="Family-owned heating and cooling across Washington, Multnomah, Columbia and Yamhill counties. 24-hour emergency service: (503) 747-6585.">
@@ -103,7 +103,7 @@
     <div>
       <h1>Heating &amp; cooling done right in Hillsboro</h1>
       <p>Family-owned HVAC with 35+ years of hands-on experience. Furnaces, AC, heat pumps, Mitsubishi ductless, Generac generators and custom sheet metal for homes and light commercial from Hillsboro and Portland to St. Helens and McMinnville.</p>
-      <div class="tags"><span>Licensed, bonded &amp; insured</span><span>CCB# 220521</span><span>24-hour emergency service</span></div>
+      <div class="tags"><span>Licensed, bonded &amp; insured</span><span>CCB# 220521</span><span>24-hour emergency service</span><span>Authorized Generac dealer</span></div>
       <div class="cta">
         <a class="btn btn-fire" href="tel:+15037476585"><svg width="18" height="18"><use href="#i-phone"/></svg>Call (503) 747-6585</a>
         <a class="btn btn-line" href="#contact">Request service</a>
@@ -137,7 +137,7 @@
       <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 17c0 1 1 2 1 3M12 17v3M18 17c0 1-1 2-1 3M6 10h12"/></svg><h3>Mitsubishi ductless mini-splits</h3><p>Zoned comfort for additions, shops and rooms the ductwork never reached.</p></article>
       <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10v8H3zM13 10h4l4-4M13 14h4l4 4"/></svg><h3>Custom sheet metal ductwork</h3><p>Ducts, transitions and plenums fabricated to fit the job, not forced to fit.</p></article>
       <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2Z"/></svg><h3>Maintenance &amp; tune-ups</h3><p>Inspections, cleaning and performance checks that improve efficiency and prevent breakdowns.</p></article>
-      <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><h3>Generac generator installation</h3><p>Generac home standby generators installed so your heat, lights and fridge keep running when the power goes out.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><h3>Generac generator installation</h3><p>As an authorized Generac dealer, we install home standby generators that keep your heat, lights and fridge running when the power goes out.</p></article>
       <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M3 21h18M7 12h4M7 16h4"/></svg><h3>Light commercial</h3><p>Installation, repairs, maintenance and custom sheet metal for buildings up to 10,000 sq ft.</p></article>
     </div>
     <div class="brands"><span>Equipment we install &amp; service:</span><b>Ruud</b><b>Mitsubishi</b><b>Generac</b></div>
