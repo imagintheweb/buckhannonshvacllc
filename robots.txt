@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /inc/
+
+Sitemap: https://buckhannonshvacllc.com/sitemap.xml
