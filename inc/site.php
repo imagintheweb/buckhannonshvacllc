@@ -188,6 +188,12 @@ function e(string $s): string {
 	return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
 
+/* Adds the file's modified time as ?v= so browsers fetch a fresh copy after every change. */
+function asset(string $path): string {
+	$file = dirname(__DIR__) . $path;
+	return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
+}
+
 function photoAlt(string $id): string {
 	global $photos;
 	return $photos[$id] ?? 'Buckhannon’s HVAC project photo';
