@@ -99,14 +99,26 @@ pageHead([
 
 <section class="band reviews" id="reviews">
   <div class="wrap">
-    <h2>What customers say</h2>
-    <p>Real reviews from homeowners and businesses we’ve worked with.</p>
-    <div class="quotes">
-<?php foreach ($reviews as $text): ?>
-      <figure><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><?= e($text) ?></blockquote></figure>
-<?php endforeach; ?>
+    <div class="rv-intro">
+      <h2>What customers say</h2>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p>Five-star reviews from homeowners and businesses we’ve worked with.</p>
+      <a class="btn btn-soc" href="<?= e($site['yelp']) ?>" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-star"/></svg>See us on Yelp</a>
     </div>
-    <p class="more-reviews"><a class="btn btn-soc" href="<?= e($site['yelp']) ?>" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-star"/></svg>Read more on Yelp</a></p>
+    <div class="rv" id="rv" aria-roledescription="carousel" aria-label="Customer reviews">
+      <div class="rv-track">
+<?php foreach ($reviews as $i => $text): ?>
+        <figure class="rv-item<?= $i ? '' : ' on' ?>" aria-roledescription="slide" aria-label="Review <?= $i + 1 ?> of <?= count($reviews) ?>"<?= $i ? ' aria-hidden="true"' : '' ?>>
+          <blockquote><?= e($text) ?></blockquote>
+        </figure>
+<?php endforeach; ?>
+      </div>
+      <div class="rv-nav">
+        <button type="button" class="rv-btn" data-dir="-1" aria-label="Previous review">←</button>
+        <span class="rv-count" aria-live="polite"><b id="rv-cur">1</b> / <?= count($reviews) ?></span>
+        <button type="button" class="rv-btn" data-dir="1" aria-label="Next review">→</button>
+      </div>
+    </div>
   </div>
 </section>
 

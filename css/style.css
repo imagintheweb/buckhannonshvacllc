@@ -102,11 +102,21 @@ a.card h3{color:var(--ink)}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}.stack3d{height:380px}}
 
 /* reviews */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:36px}
-.quotes figure{margin:0;padding:26px;border:1px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:12px}
-.stars{color:#f2a21a;font-size:20px;letter-spacing:2px}
-.quotes blockquote{margin:0;color:var(--mute)}
-.more-reviews{margin-top:28px}
+.reviews{background:var(--ice)}
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.stars{color:#f2a21a;font-size:26px;letter-spacing:3px;margin-bottom:10px}
+.rv{position:relative;background:#fff;border-radius:22px;padding:clamp(28px,4vw,48px);box-shadow:0 24px 50px rgba(14,76,92,.12)}
+.rv::before{content:"“";position:absolute;top:-6px;left:28px;font:800 140px/1 Archivo,sans-serif;color:var(--flame);opacity:.18;pointer-events:none}
+.rv-track{display:grid;margin-top:40px}
+.rv-item{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+.rv-item.on{opacity:1;visibility:visible}
+.rv-item blockquote{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--ink)}
+.rv-nav{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.rv-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--teal);font-size:20px;cursor:pointer}
+.rv-btn:hover{border-color:var(--teal)}
+.rv-count{font-size:15px;color:var(--mute)}
+.rv-count b{color:var(--teal)}
+@media(max-width:860px){.reviews .wrap{grid-template-columns:1fr;gap:28px}}
 
 /* service pages */
 .crumbs{font-size:14px;color:#a9cdd5;margin-bottom:18px}
