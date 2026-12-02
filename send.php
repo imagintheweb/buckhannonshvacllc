@@ -1,5 +1,5 @@
 <?php
-/* Contact form handler: validates the request, emails it to the office and keeps a backup copy.
+/* Contact form handler: validates the request, emails it to the office through Resend and keeps a backup copy.
    Answers with JSON when the page sends it with fetch(), otherwise redirects back to the form. */
 require __DIR__ . '/inc/site.php';
 
@@ -75,19 +75,24 @@ $body = <<<TXT
 	Sent $when
 	TXT;
 
-$subject = '=?UTF-8?B?' . base64_encode("Website request: $service – $name") . '?=';
-$headers = [
-	'From'         => 'Buckhannons HVAC Website <no-reply@buckhannonshvacllc.com>',
-	'Content-Type' => 'text/plain; charset=UTF-8',
-];
-if ($email !== '') {
-	$headers['Reply-To'] = $email;
+$rows = '';
+foreach ([ 'Name' => $name, 'Phone' => $phone, 'Email' => $email, 'Service' => $service ] as $label => $value) {
+	$rows .= '<tr><td style="padding:4px 16px 4px 0;color:#56656c">' . e($label) . '</td><td style="padding:4px 0"><b>' . e($value) . '</b></td></tr>';
 }
+$html = '<h2 style="font-family:Arial,sans-serif;color:#0E4C5C">New service request from the website</h2>'
+	. '<table style="font-family:Arial,sans-serif;font-size:15px">' . $rows . '</table>'
+	. '<p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap">' . e($message) . '</p>'
+	. '<p style="font-family:Arial,sans-serif;font-size:13px;color:#56656c">Sent ' . e($when) . '</p>';
 
-/* @ keeps a mail server warning from breaking the JSON reply or the redirect. */
-$mailed = @mail($site['email'], $subject, $body, $headers);
-if (!$mailed) {
-	error_log('Contact form: mail() failed for request from ' . $name);
+/* Send through Resend (inc/Mailer.php). A failure is logged, and the backup copy below still keeps the lead. */
+$mailed = false;
+try {
+	require __DIR__ . '/inc/Mailer.php';
+	$to = siteConfig('resend')['to'] ?? $site['email'];
+	(new Mailer())->send($to, "Website request: $service – $name", $body, $html, $email !== '' ? $email : null);
+	$mailed = true;
+} catch (Throwable $ex) {
+	error_log('Contact form email failed: ' . $ex->getMessage());
 }
 
 /* Backup copy outside the public web folder, so a lead isn't lost if email delivery fails. */

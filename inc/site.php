@@ -223,6 +223,16 @@ function photoAlt(string $id): string {
 	return $photos[$id]['alt'] ?? 'Buckhannon’s HVAC project photo';
 }
 
+/* One section of inc/config.php (copy inc/config.example.php). Returns [] if the file or section is missing. */
+function siteConfig(string $section): array {
+	static $config = null;
+	if ($config === null) {
+		$file   = __DIR__ . '/config.php';
+		$config = is_file($file) ? (require $file) : [];
+	}
+	return $config[$section] ?? [];
+}
+
 /* Full-size or thumbnail URL for a photo id. */
 function photoSrc(string $id, bool $thumb = false): string {
 	global $photos;
