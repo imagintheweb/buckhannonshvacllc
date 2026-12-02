@@ -9,4 +9,8 @@ return [
 		/* Where contact form requests are sent. */
 		'to'      => 'billy@buckhannonshvac.com',
 	],
+	'form'   => [
+		/* Any long random string; signs the contact form so bots can't post to send.php directly. */
+		'secret' => 'change-me-to-a-long-random-string',
+	],
 ];

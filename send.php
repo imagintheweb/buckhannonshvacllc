@@ -2,8 +2,7 @@
 /* Contact form handler: validates the request, emails it to the office through Resend and keeps a backup copy.
    Answers with JSON when the page sends it with fetch(), otherwise redirects back to the form. */
 require __DIR__ . '/inc/site.php';
-
-const MIN_SECONDS_ON_PAGE = 3;
+require __DIR__ . '/inc/spam.php';
 
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 
@@ -43,21 +42,36 @@ $message = field('message', 3000);
 $failMsg = 'Sorry, your request couldn’t be sent. Please call us at ' . $site['phone'] . '.';
 $okMsg   = 'Thanks! We got your request and will get back to you during office hours. For emergencies, please call ' . $site['phone'] . '.';
 
-/* Spam checks: the hidden "website" field must stay empty and the form must have been open a few seconds.
-   Bots get a success message so they don't retry. */
-$age = time() - (int) ($_POST['ts'] ?? 0);
-if (field('website', 200) !== '' || $age < MIN_SECONDS_ON_PAGE) {
+/* Spam checks (inc/spam.php). Obvious bots get a success message so they don't retry. */
+if (crossSite()) {
+	respond(false, $failMsg);
+}
+$isBot = field('website', 200) !== ''
+	|| !formTokenValid(field('ts', 20), field('tk', 64))
+	|| hasLink($name . ' ' . $message);
+if ($isBot) {
+	error_log('Contact form: blocked spam from ' . clientIp());
 	respond(true, $okMsg);
 }
 
 if ($name === '' || $phone === '') {
 	respond(false, 'Please enter your name and phone number.');
 }
+$digits = strlen(preg_replace('/\D/', '', $phone));
+if ($digits < 7 || $digits > 15) {
+	respond(false, 'Please check your phone number.');
+}
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 	respond(false, 'Please check your email address.');
 }
 if (!in_array($service, $formServices, true)) {
 	$service = 'Not specified';
+}
+
+/* Checked last so typos above don't use up someone's allowance. */
+if (!withinRateLimit()) {
+	error_log('Contact form: rate limit reached for ' . clientIp());
+	respond(false, 'We’ve received several requests from you already. Please call us at ' . $site['phone'] . '.');
 }
 
 $when = date('Y-m-d H:i T');

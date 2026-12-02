@@ -233,6 +233,16 @@ function siteConfig(string $section): array {
 	return $config[$section] ?? [];
 }
 
+/* Secret for signing contact form tokens: inc/config.php 'form' => [ 'secret' => ... ], or derived from the API key. */
+function formSecret(): string {
+	return siteConfig('form')['secret'] ?? hash('sha256', (siteConfig('resend')['api_key'] ?? '') . __DIR__);
+}
+
+/* Signature for the contact form's timestamp, so send.php can tell the form was really loaded from this site. */
+function formToken(int $ts): string {
+	return hash_hmac('sha256', (string) $ts, formSecret());
+}
+
 /* Full-size or thumbnail URL for a photo id. */
 function photoSrc(string $id, bool $thumb = false): string {
 	global $photos;

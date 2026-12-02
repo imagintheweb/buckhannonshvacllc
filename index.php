@@ -194,7 +194,9 @@ $formNote = match ($sent) {
       </label>
       <label>Details<textarea name="message" maxlength="3000" placeholder="Equipment, symptoms, best time to reach you…"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="ts" value="<?= time() ?>">
+<?php $ts = time(); ?>
+      <input type="hidden" name="ts" value="<?= $ts ?>">
+      <input type="hidden" name="tk" value="<?= formToken($ts) ?>">
       <button class="btn btn-fire" type="submit">Send request</button>
       <p class="note<?= $sent === '1' ? ' ok' : ($sent === '0' ? ' err' : '') ?>" id="fnote" role="status"><?= e($formNote) ?></p>
       <p class="note">By sending this form you agree to our <a href="/privacy/">privacy policy</a>.</p>
