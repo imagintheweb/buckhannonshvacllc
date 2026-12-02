@@ -61,7 +61,7 @@ $heroId   = $photoIds[0] ?? null;
       </div>
     </div>
 <?php if ($heroId): ?>
-    <div class="svc-photo"><img src="/img/work/<?= $heroId ?>.jpg" alt="<?= e(photoAlt($heroId)) ?>" width="480" height="640" fetchpriority="high"></div>
+    <div class="svc-photo"><img src="<?= photoSrc($heroId) ?>" alt="<?= e(photoAlt($heroId)) ?>" width="480" height="640" fetchpriority="high"></div>
 <?php endif; ?>
   </div>
 </section>
@@ -102,7 +102,7 @@ $heroId   = $photoIds[0] ?? null;
     <h2>Recent projects</h2>
     <div class="grid">
 <?php foreach ($photoIds as $id): ?>
-      <div class="tilt"><img src="/img/work/<?= $id ?>.jpg" alt="<?= e(photoAlt($id)) ?>" width="480" height="640" loading="lazy"></div>
+      <div class="tilt"><img src="<?= photoSrc($id) ?>" alt="<?= e(photoAlt($id)) ?>" width="480" height="640" loading="lazy"></div>
 <?php endforeach; ?>
     </div>
   </div>

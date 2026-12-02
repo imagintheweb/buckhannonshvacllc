@@ -90,7 +90,7 @@ function pageHead(array $page): void {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e($site['name']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
-<meta property="og:title" content="<?= e($page['og_title'] ?? $page['title']) ?>">
+<meta property="og:title" content="<?= e($page['title']) ?>">
 <meta property="og:description" content="<?= e($page['desc']) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:width" content="1200">
@@ -165,7 +165,7 @@ function pageFoot(): void {
       <a href="/services/<?= $slug ?>/"><?= e($svc['short']) ?></a>
 <?php endforeach; ?>
     </nav>
-    <p class="foot-copy">© <?= date('Y') ?> <?= e($site['legal_name']) ?></p>
+    <p class="foot-copy">© <?= date('Y') ?> <?= e($site['legal_name']) ?> · <a href="/privacy/">Privacy policy</a></p>
   </div>
 </footer>
 

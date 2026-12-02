@@ -4,6 +4,15 @@
 
 const SITE_URL = 'https://buckhannonshvacllc.com';
 
+date_default_timezone_set('America/Los_Angeles');
+
+/* Send www visitors to the non-www address so Google sees one version of each page.
+   (The host ignores .htaccess, so this is done here.) */
+if (strtolower($_SERVER['HTTP_HOST'] ?? '') === 'www.buckhannonshvacllc.com') {
+	header('Location: ' . SITE_URL . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+	exit;
+}
+
 $site = [
 	'name'       => 'Buckhannon’s HVAC',
 	'legal_name' => 'Buckhannon’s HVAC LLC',
@@ -17,27 +26,28 @@ $site = [
 	'yelp'       => 'https://www.yelp.com/biz/buckhannons-hvac-hillsboro',
 ];
 
-/* Photo id => description. Files live in /img/work/{id}.jpg and /img/work/thumb/{id}.jpg (480x640). */
+/* Photo id => file name and description.
+   Files live in /img/work/{file}.jpg and /img/work/thumb/{file}.jpg (480x640). */
 $photos = [
-	'4717' => 'Technicians installing a new gas furnace and metal venting in a garage',
-	'4736' => 'New gas furnace installed in a utility closet beside a water heater',
-	'4759' => 'Air handler with insulated ductwork installed in a garage alcove',
-	'4762' => 'Outdoor AC unit installed on a concrete pad beside a home',
-	'4770' => 'Outdoor AC condenser on a new pad next to a house',
-	'4773' => 'Outdoor AC unit on a concrete pad with new electrical disconnect',
-	'4774' => 'Outdoor heat pump unit installed on a back patio',
-	'4779' => 'Outdoor unit installed at a new construction home',
-	'4782' => 'Furnace with insulated sheet metal plenum and supply duct in a garage',
-	'4783' => 'Furnace with custom sheet metal plenum in a new construction basement',
-	'4785' => 'Furnace with insulated custom sheet metal transitions',
-	'4786' => 'Gas furnace and sheet metal plenum installed in a basement',
-	'4788' => 'Outdoor heat pump unit installed on a pad beside a home',
-	'4795' => 'Insulated custom sheet metal trunk duct run through new framing',
-	'4798' => 'Furnace with insulated ductwork installed in a wall alcove',
-	'4799' => 'Gas furnace with custom sheet metal duct connections',
-	'4800' => 'Furnace, venting and condensate pump installed in a garage',
-	'4803' => 'Air handler installed in a garage beside a water heater',
-	'4804' => 'High-efficiency furnace with new venting in a garage utility area',
+	'4717' => [ 'file' => 'gas-furnace-installation-technicians', 'alt' => 'Technicians installing a new gas furnace and metal venting in a garage' ],
+	'4736' => [ 'file' => 'gas-furnace-utility-closet', 'alt' => 'New gas furnace installed in a utility closet beside a water heater' ],
+	'4759' => [ 'file' => 'air-handler-insulated-ductwork', 'alt' => 'Air handler with insulated ductwork installed in a garage alcove' ],
+	'4762' => [ 'file' => 'ac-unit-concrete-pad', 'alt' => 'Outdoor AC unit installed on a concrete pad beside a home' ],
+	'4770' => [ 'file' => 'ac-condenser-installation', 'alt' => 'Outdoor AC condenser on a new pad next to a house' ],
+	'4773' => [ 'file' => 'ac-unit-electrical-disconnect', 'alt' => 'Outdoor AC unit on a concrete pad with new electrical disconnect' ],
+	'4774' => [ 'file' => 'heat-pump-patio-installation', 'alt' => 'Outdoor heat pump unit installed on a back patio' ],
+	'4779' => [ 'file' => 'outdoor-unit-new-construction', 'alt' => 'Outdoor unit installed at a new construction home' ],
+	'4782' => [ 'file' => 'furnace-sheet-metal-plenum', 'alt' => 'Furnace with insulated sheet metal plenum and supply duct in a garage' ],
+	'4783' => [ 'file' => 'furnace-custom-plenum-new-construction', 'alt' => 'Furnace with custom sheet metal plenum in a new construction basement' ],
+	'4785' => [ 'file' => 'furnace-custom-sheet-metal-transitions', 'alt' => 'Furnace with insulated custom sheet metal transitions' ],
+	'4786' => [ 'file' => 'basement-gas-furnace-installation', 'alt' => 'Gas furnace and sheet metal plenum installed in a basement' ],
+	'4788' => [ 'file' => 'heat-pump-installation', 'alt' => 'Outdoor heat pump unit installed on a pad beside a home' ],
+	'4795' => [ 'file' => 'custom-sheet-metal-trunk-duct', 'alt' => 'Insulated custom sheet metal trunk duct run through new framing' ],
+	'4798' => [ 'file' => 'furnace-wall-alcove-ductwork', 'alt' => 'Furnace with insulated ductwork installed in a wall alcove' ],
+	'4799' => [ 'file' => 'gas-furnace-custom-duct-connections', 'alt' => 'Gas furnace with custom sheet metal duct connections' ],
+	'4800' => [ 'file' => 'furnace-condensate-pump-garage', 'alt' => 'Furnace, venting and condensate pump installed in a garage' ],
+	'4803' => [ 'file' => 'air-handler-garage-installation', 'alt' => 'Air handler installed in a garage beside a water heater' ],
+	'4804' => [ 'file' => 'high-efficiency-furnace-installation', 'alt' => 'High-efficiency furnace with new venting in a garage utility area' ],
 ];
 
 $heroPhotos = [ '4804', '4788', '4785', '4779', '4762', '4736' ];
@@ -49,6 +59,19 @@ $areas = [
 	'Clackamas County'  => [ 'Oregon City', 'Lake Oswego', 'West Linn', 'Milwaukie', 'Happy Valley', 'Wilsonville', 'Canby', 'Gladstone', 'Sandy', 'Estacada', 'Molalla' ],
 	'Columbia County'   => [ 'St. Helens', 'Scappoose', 'Columbia City', 'Rainier', 'Vernonia', 'Clatskanie' ],
 	'Yamhill County'    => [ 'McMinnville', 'Newberg', 'Dundee', 'Lafayette', 'Dayton', 'Carlton', 'Sheridan', 'Amity' ],
+];
+
+/* Choices in the contact form's "What do you need?" list. send.php only accepts these. */
+$formServices = [
+	'Furnace repair or install',
+	'AC repair or install',
+	'Heat pump',
+	'Ductless mini-split',
+	'Generac generator install',
+	'Custom sheet metal / ductwork',
+	'Maintenance / tune-up',
+	'Light commercial',
+	'Emergency — no heat / no cooling',
 ];
 
 /* Reviews copied word for word from the live site. */
@@ -66,7 +89,7 @@ $services = [
 	'furnaces' => [
 		'name'     => 'Furnace repair & installation',
 		'short'    => 'Furnaces',
-		'title'    => 'Furnace Repair & Installation in Hillsboro, OR',
+		'title'    => 'Furnace Repair & Installation, Hillsboro',
 		'desc'     => 'Gas furnace repair, replacement and new high-efficiency installs in Hillsboro and the Portland metro. Family-owned, 35+ years, 24/7 winter emergency service.',
 		'card'     => 'Diagnostics, repairs and new high-efficiency furnace installs, sized properly for your home.',
 		'icon'     => '<path d="M12 22c-4 0-6.5-2.6-6.5-6 0-3.8 3-5.5 3.7-9.2 1.7 1.5 2.3 3.3 2.3 4.8 1.2-1.1 1.9-2.9 1.9-4.8 3.7 2.8 5.6 6 5.6 9.2 0 3.4-2.5 6-7 6Z"/>',
@@ -81,7 +104,7 @@ $services = [
 	'air-conditioning' => [
 		'name'     => 'AC repair & installation',
 		'short'    => 'Air conditioning',
-		'title'    => 'AC Repair & Installation in Hillsboro, OR',
+		'title'    => 'AC Repair & Installation, Hillsboro OR',
 		'desc'     => 'Air conditioning repair, replacement and new AC installs in Hillsboro, Beaverton and the Portland metro. Honest advice from a family-owned HVAC company.',
 		'card'     => 'Keep cool through Oregon summers with dependable air conditioning service and replacement.',
 		'icon'     => '<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 3l3 3 3-3M9 21l3-3 3 3"/>',
@@ -96,7 +119,7 @@ $services = [
 	'heat-pumps' => [
 		'name'     => 'Heat pumps',
 		'short'    => 'Heat pumps',
-		'title'    => 'Heat Pump Installation & Repair in Hillsboro, OR',
+		'title'    => 'Heat Pump Install & Repair, Hillsboro OR',
 		'desc'     => 'Heat pump installation, replacement and repair in Hillsboro and the Portland metro. Efficient year-round heating and cooling with Ruud equipment and OEM parts.',
 		'card'     => 'Efficient year-round heating and cooling, with Ruud equipment and factory-approved OEM parts.',
 		'icon'     => '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="12" r="4"/><path d="M15 9h4M15 12h4M15 15h4"/>',
@@ -111,7 +134,7 @@ $services = [
 	'ductless-mini-splits' => [
 		'name'     => 'Mitsubishi ductless mini-splits',
 		'short'    => 'Ductless mini-splits',
-		'title'    => 'Mitsubishi Ductless Mini-Split Installation in Hillsboro, OR',
+		'title'    => 'Ductless Mini-Splits, Hillsboro OR',
 		'desc'     => 'Mitsubishi ductless mini-split installation in Hillsboro and the Portland metro. Zoned heating and cooling for additions, shops and rooms without ductwork.',
 		'card'     => 'Zoned comfort for additions, shops and rooms the ductwork never reached.',
 		'icon'     => '<rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 17c0 1 1 2 1 3M12 17v3M18 17c0 1-1 2-1 3M6 10h12"/>',
@@ -126,7 +149,7 @@ $services = [
 	'generac-generators' => [
 		'name'     => 'Generac generator installation',
 		'short'    => 'Generac generators',
-		'title'    => 'Generac Generator Installation in Hillsboro, OR',
+		'title'    => 'Generac Generator Dealer, Hillsboro OR',
 		'desc'     => 'Authorized Generac dealer installing home standby generators in Hillsboro and the Portland metro. Keep the heat, lights and fridge on when the power goes out.',
 		'card'     => 'As an authorized Generac dealer, we install home standby generators that keep your heat, lights and fridge running when the power goes out.',
 		'icon'     => '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
@@ -141,7 +164,7 @@ $services = [
 	'sheet-metal-ductwork' => [
 		'name'     => 'Custom sheet metal ductwork',
 		'short'    => 'Sheet metal & ductwork',
-		'title'    => 'Custom Sheet Metal & Ductwork in Hillsboro, OR',
+		'title'    => 'Custom Sheet Metal & Ductwork, Hillsboro',
 		'desc'     => 'Custom sheet metal ductwork, plenums and transitions fabricated for homes and light commercial buildings in Hillsboro and the Portland metro.',
 		'card'     => 'Ducts, transitions and plenums fabricated to fit the job, not forced to fit.',
 		'icon'     => '<path d="M3 8h10v8H3zM13 10h4l4-4M13 14h4l4 4"/>',
@@ -156,7 +179,7 @@ $services = [
 	'maintenance' => [
 		'name'     => 'Maintenance & tune-ups',
 		'short'    => 'Maintenance',
-		'title'    => 'HVAC Maintenance & Tune-Ups in Hillsboro, OR',
+		'title'    => 'HVAC Tune-Ups & Maintenance, Hillsboro',
 		'desc'     => 'Furnace, AC and heat pump maintenance and tune-ups in Hillsboro and the Portland metro. Inspections, cleaning and performance checks that prevent breakdowns.',
 		'card'     => 'Inspections, cleaning and performance checks that improve efficiency and prevent breakdowns.',
 		'icon'     => '<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2Z"/>',
@@ -171,7 +194,7 @@ $services = [
 	'light-commercial' => [
 		'name'     => 'Light commercial',
 		'short'    => 'Light commercial',
-		'title'    => 'Light Commercial HVAC in Hillsboro, OR',
+		'title'    => 'Light Commercial HVAC, Hillsboro OR',
 		'desc'     => 'Light commercial HVAC installation, repair, maintenance and custom sheet metal for buildings up to 10,000 sq ft in Hillsboro and the Portland metro.',
 		'card'     => 'Installation, repairs, maintenance and custom sheet metal for buildings up to 10,000 sq ft.',
 		'icon'     => '<path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M3 21h18M7 12h4M7 16h4"/>',
@@ -197,7 +220,13 @@ function asset(string $path): string {
 
 function photoAlt(string $id): string {
 	global $photos;
-	return $photos[$id] ?? 'Buckhannon’s HVAC project photo';
+	return $photos[$id]['alt'] ?? 'Buckhannon’s HVAC project photo';
+}
+
+/* Full-size or thumbnail URL for a photo id. */
+function photoSrc(string $id, bool $thumb = false): string {
+	global $photos;
+	return '/img/work/' . ($thumb ? 'thumb/' : '') . $photos[$id]['file'] . '.jpg';
 }
 
 function cityList(): array {

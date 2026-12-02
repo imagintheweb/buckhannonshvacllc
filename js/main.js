@@ -41,13 +41,20 @@ if(!reduce)document.querySelectorAll('.tilt').forEach(t=>{
 /* highlight today's hours */
 const tr=document.querySelector(`#hrs tr[data-d="${new Date().getDay()}"]`);if(tr)tr.classList.add('today');
 
-/* contact form -> email */
+/* contact form: send in the background and show the result; without JS the form posts normally */
 const form=document.getElementById('f');
-if(form)form.addEventListener('submit',e=>{
+if(form)form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();
-  const body=`Name: ${v('fn')}\nPhone: ${v('fp')}\nEmail: ${v('fe')}\nService: ${v('fs')}\n\n${v('fm')}`;
-  location.href='mailto:billy@buckhannonshvac.com?subject='+encodeURIComponent('Service request – '+v('fs'))+'&body='+encodeURIComponent(body);
-  document.getElementById('fnote').textContent='Your email app should open with the request. If it doesn’t, email billy@buckhannonshvac.com or call (971) 610-5899.';
+  const note=document.getElementById('fnote'),btn=form.querySelector('button[type=submit]');
+  btn.disabled=true;note.className='note';note.textContent='Sending…';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    const d=await r.json();
+    note.textContent=d.message;note.classList.add(d.ok?'ok':'err');
+    if(d.ok)form.reset();
+  }catch{
+    note.textContent='Sorry, your request couldn’t be sent. Please call us at (971) 610-5899.';note.classList.add('err');
+  }
+  btn.disabled=false;
 });
 }

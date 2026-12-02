@@ -1,0 +1,6 @@
+# Redirect www to the non-www address (backup for the PHP redirect in inc/site.php).
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP_HOST} ^www\.buckhannonshvacllc\.com$ [NC]
+	RewriteRule ^ https://buckhannonshvacllc.com%{REQUEST_URI} [R=301,L]
+</IfModule>

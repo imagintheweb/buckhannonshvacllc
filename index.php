@@ -2,11 +2,10 @@
 require __DIR__ . '/inc/layout.php';
 
 pageHead([
-	'title'    => 'Hillsboro HVAC & Generac Generators | Buckhannon’s HVAC',
-	'og_title' => 'Buckhannon’s HVAC | Heating & Cooling in the Portland Metro',
-	'desc'     => 'Family-owned heating, cooling and Generac generator installs in Hillsboro, Portland, Beaverton and McMinnville. 24/7 winter emergency service. Call (971) 610-5899.',
-	'path'     => '/',
-	'schema'   => [ businessSchema() ],
+	'title'  => 'Hillsboro HVAC & Generac Generators | Buckhannon’s HVAC',
+	'desc'   => 'Family-owned heating, cooling and Generac generator installs in Hillsboro, Portland, Beaverton and McMinnville. 24/7 winter emergency service. Call (971) 610-5899.',
+	'path'   => '/',
+	'schema' => [ businessSchema() ],
 ]);
 ?>
 
@@ -16,7 +15,12 @@ pageHead([
     <div>
       <h1>Heating &amp; cooling done right in Hillsboro</h1>
       <p>Family-owned HVAC with 35+ years of hands-on experience. Furnaces, AC, heat pumps, Mitsubishi ductless, Generac generators and custom sheet metal for homes and light commercial from Hillsboro and Portland to St. Helens and McMinnville.</p>
-      <div class="tags"><span>Licensed, bonded &amp; insured</span><span>CCB# <?= $site['ccb'] ?></span><span>24/7 emergency service Dec–Feb</span><span>Authorized Generac dealer</span></div>
+      <div class="tags">
+        <span>Licensed, bonded &amp; insured</span>
+        <span>CCB# <?= $site['ccb'] ?></span>
+        <span>24/7 emergency service Dec–Feb</span>
+        <span>Authorized Generac dealer</span>
+      </div>
       <div class="cta">
         <a class="btn btn-fire" href="tel:<?= $site['phone_e164'] ?>"><svg width="18" height="18"><use href="#i-phone"/></svg>Call <?= e($site['phone']) ?></a>
         <a class="btn btn-line" href="#contact">Request service</a>
@@ -26,13 +30,13 @@ pageHead([
       <div class="showcase" id="showcase" aria-label="Recent project photos">
         <div class="shot" id="shot">
 <?php foreach ($heroPhotos as $i => $id): ?>
-          <img src="/img/work/<?= $id ?>.jpg" alt="<?= e(photoAlt($id)) ?>" width="480" height="640"<?= $i ? ' loading="lazy"' : ' class="on" fetchpriority="high"' ?>>
+          <img src="<?= photoSrc($id) ?>" alt="<?= e(photoAlt($id)) ?>" width="480" height="640"<?= $i ? ' loading="lazy"' : ' class="on" fetchpriority="high"' ?>>
 <?php endforeach; ?>
         </div>
         <div class="badge"><b>35+</b><span>years in<br>the trade</span></div>
         <div class="thumbs" id="thumbs">
 <?php foreach ($heroPhotos as $i => $id): ?>
-          <button type="button" aria-label="Show photo <?= $i + 1 ?>"<?= $i ? '' : ' aria-current="true"' ?>><img src="/img/work/thumb/<?= $id ?>.jpg" alt="" width="400" height="533"></button>
+          <button type="button" aria-label="Show photo <?= $i + 1 ?>"<?= $i ? '' : ' aria-current="true"' ?>><img src="<?= photoSrc($id, true) ?>" alt="<?= e(photoAlt($id)) ?>" width="400" height="533"></button>
 <?php endforeach; ?>
         </div>
       </div>
@@ -61,7 +65,7 @@ pageHead([
     <p>Recent installs and fabrication from around Washington, Multnomah, Clackamas, Columbia and Yamhill counties. Move your cursor over a photo.</p>
     <div class="grid" id="grid">
 <?php foreach ($workPhotos as $id): ?>
-      <div class="tilt"><img src="/img/work/<?= $id ?>.jpg" alt="<?= e(photoAlt($id)) ?>" width="480" height="640" loading="lazy"></div>
+      <div class="tilt"><img src="<?= photoSrc($id) ?>" alt="<?= e(photoAlt($id)) ?>" width="480" height="640" loading="lazy"></div>
 <?php endforeach; ?>
     </div>
   </div>
@@ -70,9 +74,9 @@ pageHead([
 <section class="band about" id="about">
   <div class="wrap">
     <div class="stack3d">
-      <img src="/img/work/4773.jpg" alt="<?= e(photoAlt('4773')) ?>" width="480" height="640" loading="lazy">
-      <img src="/img/work/4717.jpg" alt="<?= e(photoAlt('4717')) ?>" width="480" height="640" loading="lazy">
-      <img src="/img/work/4759.jpg" alt="<?= e(photoAlt('4759')) ?>" width="480" height="640" loading="lazy">
+      <img src="<?= photoSrc('4773') ?>" alt="<?= e(photoAlt('4773')) ?>" width="480" height="640" loading="lazy">
+      <img src="<?= photoSrc('4717') ?>" alt="<?= e(photoAlt('4717')) ?>" width="480" height="640" loading="lazy">
+      <img src="<?= photoSrc('4759') ?>" alt="<?= e(photoAlt('4759')) ?>" width="480" height="640" loading="lazy">
     </div>
     <div>
       <h2>Family-owned, Oregon-proud</h2>
@@ -167,20 +171,33 @@ pageHead([
         <a class="btn btn-soc" href="<?= e($site['yelp']) ?>" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-star"/></svg>Reviews on Yelp</a>
       </div>
     </div>
-    <form id="f">
+<?php
+$sent = $_GET['sent'] ?? '';
+$formNote = match ($sent) {
+	'1'     => 'Thanks! We got your request and will get back to you during office hours. For emergencies, please call ' . $site['phone'] . '.',
+	'0'     => 'Sorry, your request couldn’t be sent. Please call us at ' . $site['phone'] . '.',
+	default => 'We’ll get back to you during office hours. For emergencies, please call.',
+};
+?>
+    <form id="f" method="post" action="/send.php">
       <div class="row2">
-        <label>Name<input id="fn" name="name" required autocomplete="name"></label>
-        <label>Phone<input id="fp" name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required maxlength="40" autocomplete="tel"></label>
       </div>
-      <label>Email<input id="fe" name="email" type="email" autocomplete="email"></label>
+      <label>Email<input name="email" type="email" maxlength="150" autocomplete="email"></label>
       <label>What do you need?
-        <select id="fs" name="service">
-          <option>Furnace repair or install</option><option>AC repair or install</option><option>Heat pump</option><option>Ductless mini-split</option><option>Generac generator install</option><option>Custom sheet metal / ductwork</option><option>Maintenance / tune-up</option><option>Light commercial</option><option>Emergency — no heat / no cooling</option>
+        <select name="service">
+<?php foreach ($formServices as $opt): ?>
+          <option><?= e($opt) ?></option>
+<?php endforeach; ?>
         </select>
       </label>
-      <label>Details<textarea id="fm" name="message" placeholder="Equipment, symptoms, best time to reach you…"></textarea></label>
+      <label>Details<textarea name="message" maxlength="3000" placeholder="Equipment, symptoms, best time to reach you…"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="ts" value="<?= time() ?>">
       <button class="btn btn-fire" type="submit">Send request</button>
-      <p class="note" id="fnote">Opens your email app with the request filled in. For emergencies, please call.</p>
+      <p class="note<?= $sent === '1' ? ' ok' : ($sent === '0' ? ' err' : '') ?>" id="fnote" role="status"><?= e($formNote) ?></p>
+      <p class="note">By sending this form you agree to our <a href="/privacy/">privacy policy</a>.</p>
     </form>
   </div>
 </section>
