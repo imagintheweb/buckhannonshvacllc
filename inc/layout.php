@@ -34,7 +34,7 @@ function businessSchema(): array {
 		'url'                       => SITE_URL . '/',
 		'logo'                      => SITE_URL . '/img/icon-512.png',
 		'image'                     => SITE_URL . '/img/og.jpg',
-		'telephone'                 => '+1-503-747-6585',
+		'telephone'                 => '+1-971-610-5899',
 		'email'                     => $site['email'],
 		'sameAs'                    => [ $site['facebook'], $site['yelp'] ],
 		'address'                   => [
@@ -52,15 +52,10 @@ function businessSchema(): array {
 			],
 		],
 		'contactPoint'              => [
-			'@type'          => 'ContactPoint',
-			'contactType'    => 'emergency',
-			'telephone'      => '+1-503-747-6585',
-			'hoursAvailable' => [
-				'@type'     => 'OpeningHoursSpecification',
-				'dayOfWeek' => [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ],
-				'opens'     => '00:00',
-				'closes'    => '23:59',
-			],
+			'@type'       => 'ContactPoint',
+			'contactType' => 'emergency',
+			'telephone'   => '+1-971-610-5899',
+			'description' => '24/7 emergency service from December through February',
 		],
 		'areaServed'                => $areaServed,
 		'hasOfferCatalog'           => [
@@ -137,13 +132,13 @@ function pageHead(array $page): void {
 <?php
 }
 
-/* Red 24/7 emergency strip. */
+/* Red winter emergency strip (24/7 from December through February). */
 function sosStrip(): void {
 	global $site;
 	?>
 <div class="sos" role="note">
   <div class="wrap">
-    <strong><span class="pulse" aria-hidden="true"></span>No heat? No AC? We answer 24 hours a day, 7 days a week.</strong>
+    <strong><span class="pulse" aria-hidden="true"></span>No heat? From December through February we answer 24/7.</strong>
     <a class="btn" href="tel:<?= $site['phone_e164'] ?>">Emergency line <?= e($site['phone']) ?></a>
   </div>
 </div>

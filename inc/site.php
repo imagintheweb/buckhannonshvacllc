@@ -7,8 +7,8 @@ const SITE_URL = 'https://buckhannonshvacllc.com';
 $site = [
 	'name'       => 'Buckhannon’s HVAC',
 	'legal_name' => 'Buckhannon’s HVAC LLC',
-	'phone'      => '(503) 747-6585',
-	'phone_e164' => '+15037476585',
+	'phone'      => '(971) 610-5899',
+	'phone_e164' => '+19716105899',
 	'email'      => 'billy@buckhannonshvac.com',
 	'city'       => 'Hillsboro',
 	'state'      => 'OR',
@@ -46,6 +46,7 @@ $workPhotos = [ '4803', '4798', '4800', '4799', '4795', '4786', '4783', '4788', 
 $areas = [
 	'Washington County' => [ 'Hillsboro', 'Beaverton', 'Tigard', 'Tualatin', 'Forest Grove', 'Sherwood', 'Cornelius' ],
 	'Multnomah County'  => [ 'Portland', 'Gresham', 'Troutdale', 'Fairview', 'Wood Village' ],
+	'Clackamas County'  => [ 'Oregon City', 'Lake Oswego', 'West Linn', 'Milwaukie', 'Happy Valley', 'Wilsonville', 'Canby', 'Gladstone', 'Sandy', 'Estacada', 'Molalla' ],
 	'Columbia County'   => [ 'St. Helens', 'Scappoose', 'Columbia City', 'Rainier', 'Vernonia', 'Clatskanie' ],
 	'Yamhill County'    => [ 'McMinnville', 'Newberg', 'Dundee', 'Lafayette', 'Dayton', 'Carlton', 'Sheridan', 'Amity' ],
 ];
@@ -66,11 +67,11 @@ $services = [
 		'name'     => 'Furnace repair & installation',
 		'short'    => 'Furnaces',
 		'title'    => 'Furnace Repair & Installation in Hillsboro, OR',
-		'desc'     => 'Gas furnace repair, replacement and new high-efficiency installs in Hillsboro and the Portland metro. Family-owned, 35+ years, 24/7 emergency service.',
+		'desc'     => 'Gas furnace repair, replacement and new high-efficiency installs in Hillsboro and the Portland metro. Family-owned, 35+ years, 24/7 winter emergency service.',
 		'card'     => 'Diagnostics, repairs and new high-efficiency furnace installs, sized properly for your home.',
 		'icon'     => '<path d="M12 22c-4 0-6.5-2.6-6.5-6 0-3.8 3-5.5 3.7-9.2 1.7 1.5 2.3 3.3 2.3 4.8 1.2-1.1 1.9-2.9 1.9-4.8 3.7 2.8 5.6 6 5.6 9.2 0 3.4-2.5 6-7 6Z"/>',
 		'intro'    => 'When the furnace quits on a cold Oregon night, you need someone who answers the phone and knows the equipment. We repair every make of gas furnace and install new high-efficiency systems sized to your home, not guessed.',
-		'bullets'  => [ 'No-heat diagnostics and repair', 'Igniter, flame sensor, blower and control board replacement', 'High-efficiency gas furnace replacement', 'New venting, gas connections and sheet metal plenums', 'Load-based sizing so the new system isn’t oversized', '24-hour emergency service for no-heat calls' ],
+		'bullets'  => [ 'No-heat diagnostics and repair', 'Igniter, flame sensor, blower and control board replacement', 'High-efficiency gas furnace replacement', 'New venting, gas connections and sheet metal plenums', 'Load-based sizing so the new system isn’t oversized', '24/7 no-heat emergency service, December through February' ],
 		'body'     => [
 			'A furnace that is sized and installed correctly runs quieter, lasts longer and costs less to operate. Before we recommend a replacement, we look at the home, the existing ductwork and how the old system was performing, then give you honest options.',
 			'Because we fabricate our own sheet metal, we can build the plenums and transitions a new furnace needs on site, so the install fits the space instead of being forced into it.',
@@ -129,7 +130,7 @@ $services = [
 		'desc'     => 'Authorized Generac dealer installing home standby generators in Hillsboro and the Portland metro. Keep the heat, lights and fridge on when the power goes out.',
 		'card'     => 'As an authorized Generac dealer, we install home standby generators that keep your heat, lights and fridge running when the power goes out.',
 		'icon'     => '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
-		'intro'    => 'Winter storms and ice regularly knock out power across Washington, Columbia and Yamhill counties. As an authorized Generac dealer, we install home standby generators that start on their own when the power goes out and keep your house running.',
+		'intro'    => 'Winter storms and ice regularly knock out power across the Portland metro and the surrounding counties. As an authorized Generac dealer, we install home standby generators that start on their own when the power goes out and keep your house running.',
 		'bullets'  => [ 'Authorized Generac dealer', 'Home standby generator installation', 'Help choosing the right size for your home', 'Keep your furnace, heat pump or AC running during outages', 'Power for lights, refrigerator, well pump and more', 'A walkthrough of how your generator works' ],
 		'body'     => [
 			'A standby generator is permanently installed outside your home and turns on automatically within moments of a power outage, so you don’t have to run extension cords or refuel a portable generator in the dark.',

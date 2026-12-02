@@ -144,7 +144,7 @@ tr.today td{font-weight:700}
 .big{font:800 clamp(48px,7vw,80px)/1 Archivo,sans-serif;margin:6px 0 10px}
 .area{grid-column:1/-1;color:#cfe5ea}
 .area h2{color:#fff;margin-top:20px}
-.counties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.counties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
 .counties div{border-left:3px solid var(--flame);padding-left:16px}
 .counties h3{color:#fff;margin-bottom:.4em}
 .counties p{margin:0}

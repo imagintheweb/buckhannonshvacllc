@@ -4,7 +4,7 @@ require __DIR__ . '/inc/layout.php';
 pageHead([
 	'title'    => 'Hillsboro HVAC & Generac Generators | Buckhannon’s HVAC',
 	'og_title' => 'Buckhannon’s HVAC | Heating & Cooling in the Portland Metro',
-	'desc'     => 'Family-owned heating, cooling and Generac generator installs in Hillsboro, Portland, Beaverton and McMinnville. 24/7 emergency service. Call (503) 747-6585.',
+	'desc'     => 'Family-owned heating, cooling and Generac generator installs in Hillsboro, Portland, Beaverton and McMinnville. 24/7 winter emergency service. Call (971) 610-5899.',
 	'path'     => '/',
 	'schema'   => [ businessSchema() ],
 ]);
@@ -16,7 +16,7 @@ pageHead([
     <div>
       <h1>Heating &amp; cooling done right in Hillsboro</h1>
       <p>Family-owned HVAC with 35+ years of hands-on experience. Furnaces, AC, heat pumps, Mitsubishi ductless, Generac generators and custom sheet metal for homes and light commercial from Hillsboro and Portland to St. Helens and McMinnville.</p>
-      <div class="tags"><span>Licensed, bonded &amp; insured</span><span>CCB# <?= $site['ccb'] ?></span><span>24-hour emergency service</span><span>Authorized Generac dealer</span></div>
+      <div class="tags"><span>Licensed, bonded &amp; insured</span><span>CCB# <?= $site['ccb'] ?></span><span>24/7 emergency service Dec–Feb</span><span>Authorized Generac dealer</span></div>
       <div class="cta">
         <a class="btn btn-fire" href="tel:<?= $site['phone_e164'] ?>"><svg width="18" height="18"><use href="#i-phone"/></svg>Call <?= e($site['phone']) ?></a>
         <a class="btn btn-line" href="#contact">Request service</a>
@@ -58,7 +58,7 @@ pageHead([
 <section class="band work" id="work">
   <div class="wrap">
     <h2>Our work</h2>
-    <p>Recent installs and fabrication from around Washington, Multnomah, Columbia and Yamhill counties. Move your cursor over a photo.</p>
+    <p>Recent installs and fabrication from around Washington, Multnomah, Clackamas, Columbia and Yamhill counties. Move your cursor over a photo.</p>
     <div class="grid" id="grid">
 <?php foreach ($workPhotos as $id): ?>
       <div class="tilt"><img src="/img/work/<?= $id ?>.jpg" alt="<?= e(photoAlt($id)) ?>" width="480" height="640" loading="lazy"></div>
@@ -80,7 +80,7 @@ pageHead([
       <div class="stats">
         <div><b>35+</b><span>years of experience</span></div>
         <div><b>2018</b><span>serving Oregon since</span></div>
-        <div><b>24/7</b><span>emergency response</span></div>
+        <div><b>24/7</b><span>winter emergency service</span></div>
       </div>
       <p class="line"><svg><use href="#i-shield"/></svg><span>Buckhannon’s HVAC LLC · Licensed, bonded and insured · Oregon CCB# <?= $site['ccb'] ?> · LHR and CHR HVAC licenses</span></p>
     </div>
@@ -137,9 +137,9 @@ pageHead([
       </table>
     </div>
     <div class="panel hot">
-      <h2>Emergency service</h2>
-      <div class="big">24 hours</div>
-      <p>7 days a week, nights, weekends and holidays. If your heat or cooling goes down, call and we'll get a tech out.</p>
+      <h2>Winter emergency service</h2>
+      <div class="big">24/7</div>
+      <p>December through February, including nights, weekends and holidays. If your heat goes out, call and we'll get a tech out. The rest of the year, call during office hours.</p>
       <a class="btn" style="background:#fff;color:var(--flame)" href="tel:<?= $site['phone_e164'] ?>"><svg width="18" height="18"><use href="#i-phone"/></svg><?= e($site['phone']) ?></a>
     </div>
     <div class="area">
@@ -158,9 +158,9 @@ pageHead([
     <div>
       <h2>Get in touch</h2>
       <p>Call for the fastest response, or send a request for a free quote and we'll get back to you during office hours.</p>
-      <div class="line"><svg><use href="#i-phone"/></svg><div><a href="tel:<?= $site['phone_e164'] ?>"><?= e($site['phone']) ?></a><br><span class="note">Office &amp; 24-hour emergency line</span></div></div>
+      <div class="line"><svg><use href="#i-phone"/></svg><div><a href="tel:<?= $site['phone_e164'] ?>"><?= e($site['phone']) ?></a><br><span class="note">Office line · 24/7 emergency line December–February</span></div></div>
       <div class="line"><svg><use href="#i-mail"/></svg><div><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></div></div>
-      <div class="line"><svg><use href="#i-pin"/></svg><div>Hillsboro, Oregon<br><span class="note">Serving Washington, Multnomah, Columbia &amp; Yamhill counties</span></div></div>
+      <div class="line"><svg><use href="#i-pin"/></svg><div>Hillsboro, Oregon<br><span class="note">Serving Washington, Multnomah, Clackamas, Columbia &amp; Yamhill counties</span></div></div>
       <div class="social">
         <span class="note">Find us online</span>
         <a class="btn btn-soc" href="<?= e($site['facebook']) ?>" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-fb"/></svg>Facebook</a>

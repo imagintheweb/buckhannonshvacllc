@@ -21,7 +21,7 @@ $serviceSchema = [
 		'@type'     => 'HVACBusiness',
 		'@id'       => SITE_URL . '/#business',
 		'name'      => $site['name'],
-		'telephone' => '+1-503-747-6585',
+		'telephone' => '+1-971-610-5899',
 		'url'       => SITE_URL . '/',
 	],
 	'areaServed'  => array_map(fn($c) => [ '@type' => 'AdministrativeArea', 'name' => "$c, OR" ], array_keys($areas)),
@@ -87,7 +87,7 @@ $heroId   = $photoIds[0] ?? null;
         <li><svg width="22" height="22"><use href="#i-check"/></svg>Family-owned, 35+ years in the trade</li>
         <li><svg width="22" height="22"><use href="#i-check"/></svg>Licensed, bonded &amp; insured · CCB# <?= $site['ccb'] ?></li>
         <li><svg width="22" height="22"><use href="#i-check"/></svg>LHR and CHR HVAC licenses</li>
-        <li><svg width="22" height="22"><use href="#i-check"/></svg>24-hour emergency service</li>
+        <li><svg width="22" height="22"><use href="#i-check"/></svg>24/7 emergency service, December–February</li>
         <li><svg width="22" height="22"><use href="#i-check"/></svg>Authorized Generac dealer</li>
         <li><svg width="22" height="22"><use href="#i-check"/></svg>Honest advice and clear timelines</li>
       </ul>
@@ -113,7 +113,7 @@ $heroId   = $photoIds[0] ?? null;
   <div class="wrap">
     <div class="area">
       <h2>Where we work</h2>
-      <p>We serve homes and businesses throughout four counties:</p>
+      <p>We serve homes and businesses throughout five counties:</p>
       <div class="counties">
 <?php foreach ($areas as $county => $cities): ?>
         <div><h3><?= e($county) ?></h3><p><?= e(implode(', ', $cities)) ?></p></div>

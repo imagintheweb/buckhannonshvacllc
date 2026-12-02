@@ -48,6 +48,6 @@ if(form)form.addEventListener('submit',e=>{
   const v=id=>document.getElementById(id).value.trim();
   const body=`Name: ${v('fn')}\nPhone: ${v('fp')}\nEmail: ${v('fe')}\nService: ${v('fs')}\n\n${v('fm')}`;
   location.href='mailto:billy@buckhannonshvac.com?subject='+encodeURIComponent('Service request – '+v('fs'))+'&body='+encodeURIComponent(body);
-  document.getElementById('fnote').textContent='Your email app should open with the request. If it doesn’t, email billy@buckhannonshvac.com or call (503) 747-6585.';
+  document.getElementById('fnote').textContent='Your email app should open with the request. If it doesn’t, email billy@buckhannonshvac.com or call (971) 610-5899.';
 });
 }
